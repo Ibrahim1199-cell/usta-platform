@@ -1,15 +1,16 @@
 :root {
     color-scheme: light;
-    --ink: #17211b;
-    --muted: #718078;
-    --green: #205a40;
-    --green-deep: #174630;
-    --green-pale: #edf4ef;
-    --line: #e5eae5;
-    --paper: #f7f8f5;
-    --surface: #ffffff;
-    --shadow-card: 0 12px 32px rgba(28, 48, 36, 0.055);
-    --shadow-hover: 0 22px 48px rgba(28, 48, 36, 0.11);
+    --ink: #092742;
+    --muted: #52667a;
+    --green: #092742;
+    --green-deep: #06192c;
+    --green-pale: #eef2ee;
+    --line: #d5dde2;
+    --paper: #E6ECF1;
+    --surface: #FEFFFA;
+    --pear: #D1E231;
+    --shadow-card: 0 12px 32px rgba(9, 39, 66, 0.055);
+    --shadow-hover: 0 22px 48px rgba(9, 39, 66, 0.11);
 }
 
 * {
@@ -23,8 +24,8 @@ html {
 
 body.site-body {
     background:
-        radial-gradient(ellipse at 4% 0%, rgba(223, 235, 224, 0.42), transparent 34rem),
-        var(--paper);
+            radial-gradient(ellipse at 4% 0%, rgba(223, 235, 224, 0.42), transparent 34rem),
+            var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
 }
@@ -51,13 +52,13 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid rgba(32, 90, 64, 0.24);
+    outline: 3px solid rgba(9, 39, 66, 0.24);
     outline-offset: 3px;
 }
 
 .auth-header,
 .dashboard-header {
-    box-shadow: 0 1px 0 rgba(26, 43, 33, 0.025);
+    box-shadow: 0 1px 0 rgba(9, 39, 66, 0.025);
 }
 
 .auth-header > div,
@@ -75,7 +76,7 @@ textarea:focus-visible {
     width: 40px;
     height: 40px;
     flex: none;
-    filter: drop-shadow(0 7px 10px rgba(33, 102, 79, 0.2));
+    filter: drop-shadow(0 7px 10px rgba(9, 39, 66, 0.2));
 }
 
 .brand-wordmark {
@@ -92,8 +93,8 @@ textarea:focus-visible {
 
 .auth-visual {
     isolation: isolate;
-    background: #254a37;
-    box-shadow: 0 24px 60px rgba(32, 56, 41, 0.18);
+    background: #092742;
+    box-shadow: 0 24px 60px rgba(9, 39, 66, 0.18);
 }
 
 .auth-visual > img {
@@ -107,7 +108,7 @@ textarea:focus-visible {
 
 .auth-visual > div:nth-of-type(1) {
     z-index: -1;
-    background: linear-gradient(180deg, rgba(14, 33, 22, 0.08) 8%, rgba(14, 33, 22, 0.22) 42%, rgba(14, 33, 22, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(9, 39, 66, 0.08) 8%, rgba(9, 39, 66, 0.22) 42%, rgba(9, 39, 66, 0.9) 100%);
 }
 
 .auth-visual h2 {
@@ -126,7 +127,7 @@ textarea:focus-visible {
     border: 1px solid rgba(225, 232, 225, 0.92);
     border-radius: 28px;
     background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 18px 56px rgba(32, 49, 37, 0.07);
+    box-shadow: 0 18px 56px rgba(9, 39, 66, 0.07);
 }
 
 #loginBox > div:first-child > p:first-child,
@@ -162,7 +163,7 @@ textarea::placeholder {
 textarea:focus {
     outline: none;
     border-color: var(--green);
-    box-shadow: 0 0 0 4px rgba(32, 90, 64, 0.1);
+    box-shadow: 0 0 0 4px rgba(9, 39, 66, 0.1);
 }
 
 .password-reset-link {
@@ -201,7 +202,7 @@ textarea {
 #btnRegister,
 #mainContent button.bg-\[\#1F563D\],
 .modal-card button.bg-\[\#1F563D\] {
-    box-shadow: 0 8px 18px rgba(31, 86, 61, 0.15);
+    box-shadow: 0 8px 18px rgba(9, 39, 66, 0.15);
 }
 
 #btnLogin:hover,
@@ -209,7 +210,7 @@ textarea {
 #mainContent button.bg-\[\#1F563D\]:hover,
 .modal-card button.bg-\[\#1F563D\]:hover {
     transform: translateY(-1px);
-    box-shadow: 0 11px 22px rgba(31, 86, 61, 0.22);
+    box-shadow: 0 11px 22px rgba(9, 39, 66, 0.22);
 }
 
 .dashboard-header {
@@ -270,7 +271,7 @@ textarea {
 
 .mobile-navigation {
     padding-bottom: max(8px, env(safe-area-inset-bottom));
-    box-shadow: 0 -12px 28px rgba(32, 49, 37, 0.07);
+    box-shadow: 0 -12px 28px rgba(9, 39, 66, 0.07);
 }
 
 .mobile-navigation button {
@@ -292,9 +293,9 @@ textarea {
     border: 1px solid #dce8de !important;
     border-radius: 30px !important;
     background:
-        radial-gradient(ellipse at 92% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
-        linear-gradient(135deg, #eaf3eb 0%, #f5f7f1 60%, #e8f0e9 100%) !important;
-    box-shadow: 0 14px 36px rgba(39, 67, 47, 0.06);
+            radial-gradient(ellipse at 92% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
+            linear-gradient(135deg, #eaf3eb 0%, #f5f7f1 60%, #e8f0e9 100%) !important;
+    box-shadow: 0 14px 36px rgba(9, 39, 66, 0.06);
 }
 
 .hero-banner h1 {
@@ -307,7 +308,7 @@ textarea {
 .search-panel {
     border-radius: 18px !important;
     border-color: #dce5dc !important;
-    box-shadow: 0 8px 22px rgba(35, 57, 40, 0.07) !important;
+    box-shadow: 0 8px 22px rgba(9, 39, 66, 0.07) !important;
 }
 
 .search-panel input {
@@ -349,7 +350,7 @@ textarea {
 
 .service-card img:hover {
     transform: scale(1.04);
-    box-shadow: 0 0 0 4px #edf4ef;
+    box-shadow: 0 0 0 4px #D1E231;
 }
 
 .content-card,
@@ -367,13 +368,13 @@ textarea {
 
 .stat-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(28, 48, 36, 0.09);
+    box-shadow: 0 16px 34px rgba(9, 39, 66, 0.09);
 }
 
 .profile-header-card {
     background:
-        radial-gradient(ellipse at 100% 0%, rgba(235, 244, 236, 0.95), transparent 38%),
-        #fff !important;
+            radial-gradient(ellipse at 100% 0%, rgba(235, 244, 236, 0.95), transparent 38%),
+            #fff !important;
 }
 
 .insight-card {
@@ -387,7 +388,7 @@ textarea {
 
 .order-card:hover {
     border-color: #d3dfd5 !important;
-    box-shadow: 0 16px 36px rgba(28, 48, 36, 0.08);
+    box-shadow: 0 16px 36px rgba(9, 39, 66, 0.08);
 }
 
 .review-card {
@@ -402,7 +403,7 @@ textarea {
     background: rgba(255, 255, 255, 0.88);
     color: #4c5c51;
     font-size: 12px;
-    box-shadow: 0 2px 6px rgba(33, 53, 38, 0.025);
+    box-shadow: 0 2px 6px rgba(9, 39, 66, 0.025);
 }
 
 .cat-pill:hover {
@@ -416,7 +417,7 @@ textarea {
     border-color: var(--green);
     background: var(--green);
     color: white;
-    box-shadow: 0 7px 16px rgba(31, 86, 61, 0.2);
+    box-shadow: 0 7px 16px rgba(9, 39, 66, 0.2);
 }
 
 #categoryPills {
@@ -450,7 +451,7 @@ textarea {
     align-items: center;
     justify-content: center;
     padding: 18px;
-    background: rgba(16, 29, 21, 0.52);
+    background: rgba(9, 39, 66, 0.52);
     backdrop-filter: blur(8px);
     animation: fadeIn 0.18s ease-out;
 }
@@ -466,7 +467,7 @@ textarea {
     border: 1px solid rgba(232, 237, 232, 0.9);
     border-radius: 26px;
     background: #fff;
-    box-shadow: 0 30px 90px rgba(10, 25, 16, 0.24);
+    box-shadow: 0 30px 90px rgba(9, 39, 66, 0.24);
     animation: slideUp 0.22s ease-out;
 }
 
@@ -506,7 +507,7 @@ textarea {
 
 #toastContainer [data-toast-type="message"] {
     border-color: #dce7e1;
-    box-shadow: 0 12px 32px rgba(24, 55, 37, 0.14);
+    box-shadow: 0 12px 32px rgba(9, 39, 66, 0.14);
     animation: messageToastIn 0.24s ease-out both;
 }
 
@@ -646,4 +647,187 @@ textarea {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+body.site-body {
+    background: var(--paper);
+}
+
+::selection {
+    background: var(--pear);
+    color: var(--ink);
+}
+
+[class~="text-[#1F563D]"],
+[class~="text-[#1F563D]/90"],
+[class~="text-[#17211B]"],
+.text-slate-900,
+.text-slate-800 {
+    color: var(--ink) !important;
+}
+
+[class~="border-[#1F563D]"],
+[class~="focus:border-[#1F563D]"]:focus {
+    border-color: var(--ink) !important;
+}
+
+[class~="bg-[#1F563D]"] {
+    background-color: var(--ink) !important;
+}
+
+[class~="bg-[#EBF2EE]"] {
+    background-color: #eef2e0 !important;
+}
+
+[class~="bg-[#FAFBF9]"] {
+    background-color: #f3f6f7 !important;
+}
+
+[class~="bg-[#F7F8F5]"] {
+    background-color: var(--paper) !important;
+}
+
+html body button.bg-\[\#1F563D\],
+html body a.bg-\[\#1F563D\],
+#btnLogin,
+#btnRegister {
+    background-color: var(--pear) !important;
+    color: var(--ink) !important;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(9, 39, 66, 0.16) !important;
+}
+
+html body button.bg-\[\#1F563D\]:hover,
+html body a.bg-\[\#1F563D\]:hover,
+#btnLogin:hover,
+#btnRegister:hover {
+    background-color: #bdce1f !important;
+}
+
+.auth-header,
+.dashboard-header {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+
+.auth-header *,
+.dashboard-header .brand-wordmark,
+.dashboard-header #navUserName,
+.dashboard-header .nav-btn {
+    color: var(--surface) !important;
+}
+
+.auth-header a:not(.brand-lockup),
+.auth-header a:not(.brand-lockup) *,
+.auth-header button,
+.auth-header button *,
+.dashboard-header .nav-btn:hover {
+    color: var(--pear) !important;
+}
+
+.dashboard-header #navUserCity,
+.dashboard-header button[title="Çıxış"] {
+    color: #b8c6d3 !important;
+}
+
+.dashboard-header .nav-btn[class~="border-[#1F563D]"] {
+    border-color: var(--pear) !important;
+    color: var(--pear) !important;
+}
+
+.dashboard-header #rolePill {
+    background: var(--pear) !important;
+    color: var(--ink) !important;
+}
+
+.dashboard-header [class~="hover:bg-slate-100/80"]:hover,
+.dashboard-header button[title="Çıxış"]:hover {
+    background: rgba(254, 255, 250, 0.12) !important;
+}
+
+.brand-mark rect {
+    fill: var(--pear);
+}
+
+.brand-mark path {
+    stroke: var(--ink);
+}
+
+.brand-mark circle {
+    fill: var(--ink);
+}
+
+.auth-visual > div:nth-of-type(1) {
+    background: linear-gradient(180deg, rgba(9, 39, 66, 0.1) 8%, rgba(9, 39, 66, 0.45) 45%, rgba(9, 39, 66, 0.96) 100%) !important;
+}
+
+.auth-visual h2 + p {
+    border-left: 4px solid var(--pear);
+    padding-left: 14px;
+}
+
+.hero-banner {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+
+.hero-banner h1,
+.hero-banner p,
+.hero-banner span {
+    color: var(--surface) !important;
+}
+
+.hero-banner [class~="text-[#1F563D]"],
+.hero-banner [class~="text-[#1F563D]"] * {
+    color: var(--pear) !important;
+}
+
+.hero-banner .search-panel {
+    background: var(--surface) !important;
+}
+
+.hero-banner .search-panel span {
+    color: var(--ink) !important;
+}
+
+.insight-card {
+    background: var(--ink) !important;
+    border-color: var(--ink) !important;
+}
+
+.insight-card h2,
+.insight-card h3,
+.insight-card h4,
+.insight-card p,
+.insight-card span,
+.insight-card div,
+.insight-card li {
+    color: var(--surface) !important;
+}
+
+.insight-card [class~="bg-[#1F563D]"]:not(button):not(a) {
+    background-color: var(--pear) !important;
+}
+
+.service-card:hover,
+.order-card:hover {
+    border-color: var(--ink) !important;
+}
+
+.cat-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--pear);
+    box-shadow: inset 0 -4px 0 var(--pear);
+}
+
+.cat-pill:hover:not(.active) {
+    border-color: var(--ink);
+    background: #f3f7d6;
+}
+
+.auth-header :focus-visible,
+.dashboard-header :focus-visible,
+.hero-banner > :not(.search-panel) :focus-visible {
+    outline-color: var(--pear);
 }

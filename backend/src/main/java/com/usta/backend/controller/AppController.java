@@ -261,7 +261,7 @@ public class AppController {
                        {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
                     """;
 
-            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + geminiApiKey;
+            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + geminiApiKey;
 
             Map<String, Object> body = Map.of(
                     "contents", List.of(

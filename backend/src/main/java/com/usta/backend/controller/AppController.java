@@ -239,9 +239,22 @@ public class AppController {
 
     // 18. AI Usta Məsləhətçisi (Chatbot)
     @PostMapping("/ai/assistant")
-    public ResponseEntity<?> askAiAssistant(@RequestBody Map<String, String> req) {
-        String userMessage = req.get("message");
-        if (userMessage == null || userMessage.trim().isEmpty()) {
+    public ResponseEntity<?> askAiAssistant(@RequestBody Map<String, Object> req) {
+        String userMessage = req.get("message") != null ? req.get("message").toString() : "";
+        Long customerId = null;
+        Long lastMasterId = null;
+
+        try {
+            if (req.get("customerId") != null && !req.get("customerId").toString().isBlank()) {
+                customerId = Long.valueOf(req.get("customerId").toString());
+            }
+            if (req.get("lastMasterId") != null && !req.get("lastMasterId").toString().isBlank()) {
+                lastMasterId = Long.valueOf(req.get("lastMasterId").toString());
+            }
+        } catch (NumberFormatException ignored) {
+        }
+
+        if (userMessage.trim().isEmpty()) {
             return ResponseEntity.badRequest().body(Map.of("reply", "Zəhmət olmasa probleminizi yazın."));
         }
 
@@ -250,7 +263,25 @@ public class AppController {
         }
 
         try {
-            // Bazadakı mövcud ustaları çəkib AI üçün mətn siyahısına yığırıq
+            // 1. Müştəri tövsiyə olunan ustaya birbaşa sifariş vermək istəyirsə
+            String lower = userMessage.toLowerCase();
+            boolean wantsOrder = lower.contains("sifaris") || lower.contains("sifariş")
+                    || lower.contains("zakaz") || lower.contains("çağır") || lower.contains("cagir");
+
+            if (wantsOrder && lastMasterId != null && customerId != null) {
+                Order order = new Order();
+                order.setCustomerId(customerId);
+                order.setMasterId(lastMasterId);
+                order.setStatus("GOZLEMEDE");
+                orderRepository.save(order);
+
+                return ResponseEntity.ok(Map.of(
+                        "reply", "Sifarişiniz uğurla yaradıldı! 'Sifarişlərim' bölməsindən izləyə və usta ilə çatda danışa bilərsiniz.",
+                        "orderCreated", true
+                ));
+            }
+
+            // 2. Bazadakı mövcud ustaları çəkib AI üçün mətn siyahısına yığırıq
             List<User> allMasters = userRepository.findByRole("USTA");
             StringBuilder mastersListText = new StringBuilder();
             for (User m : allMasters) {
@@ -281,12 +312,13 @@ public class AppController {
                     
                     VƏZİFƏN:
                     1. Müştəri evdə və ya avtomobildə yaşadığı problemi yazdıqda problemi qısa, səmimi və aydın Azərbaycan dilində izah et, lazımsa ilkin təhlükəsizlik məsləhəti ver.
-                    2. Əgər müştəri konkret şəhər, təcrübə və ya ən yaxşı usta soruşursa, yuxarıdakı real siyahıdan ən uyğun ustanı adı və reytinqi ilə tövsiyə et.
+                    2. Əgər müştəri konkret şəhər, təcrübə və ya ən yaxşı usta soruşursa, yuxarıdakı real siyahıdan ən uyğun 1 ustanı ID-si, adı və reytinqi ilə tövsiyə et.
                     3. Müştəri saytın istifadəsi barədə sual versə, yuxarıdakı qaydalara əsasən cavab ver.
                     4. Platformadakı bu kateqoriyalardan ən uyğun olanını seç:
                        [Santexnik, Elektrik, Mebel ustası, Kombi/Kondisioner, Təmir-tikinti, Avto usta]
                     5. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
-                       {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
+                       {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)", "masterId": 12, "masterName": "Ustanın Adı"}
+                       (Əgər konkret bir usta tövsiyə etməmisənsə, masterId və masterName sahələrini null qoy.)
                     """;
 
             String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + geminiApiKey;

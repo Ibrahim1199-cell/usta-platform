@@ -285,8 +285,9 @@ public class AppController {
                     .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                     .body(aiJsonText);
         } catch (Exception e) {
+            e.printStackTrace();
             return ResponseEntity.status(500).body(Map.of(
-                    "reply", "Üzr istəyirik, AI köməkçi cavab verə bilmədi. Zəhmət olmasa bir az sonra yenidən yoxlayın."
+                    "reply", "Xəta: " + e.getMessage()
             ));
         }
     }

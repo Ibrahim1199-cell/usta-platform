@@ -233,6 +233,7 @@ public class AppController {
         userRepository.save(user);
         return ResponseEntity.ok(Map.of("message", "Yeni şifrə təyin edildi! İndi daxil ola bilərsiniz."));
     }
+
     @org.springframework.beans.factory.annotation.Value("${GEMINI_API_KEY:}")
     private String geminiApiKey;
 
@@ -250,15 +251,15 @@ public class AppController {
 
         try {
             String systemPrompt = """
-                Sən Masterly usta-müştəri platformasının süni intellekt köməkçisisən.
-                Müştəri evdə və ya avtomobildə yaşadığı problemi yazacaq.
-                Vəzifən:
-                1. Problemi qısa, səmimi və aydın Azərbaycan dilində izah etmək, lazımsa ilkin təhlükəsizlik məsləhəti vermək.
-                2. Platformadakı bu kateqoriyalardan ən uyğun olanını seçmək:
-                   [Santexnik, Elektrik, Mebel ustası, Kombi/Kondisioner, Təmir-tikinti, Avto usta]
-                3. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
-                   {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
-                """;
+                    Sən Masterly usta-müştəri platformasının süni intellekt köməkçisisən.
+                    Müştəri evdə və ya avtomobildə yaşadığı problemi yazacaq.
+                    Vəzifən:
+                    1. Problemi qısa, səmimi və aydın Azərbaycan dilində izah etmək, lazımsa ilkin təhlükəsizlik məsləhəti vermək.
+                    2. Platformadakı bu kateqoriyalardan ən uyğun olanını seçmək:
+                       [Santexnik, Elektrik, Mebel ustası, Kombi/Kondisioner, Təmir-tikinti, Avto usta]
+                    3. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
+                       {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
+                    """;
 
             String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + geminiApiKey;
 

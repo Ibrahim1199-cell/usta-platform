@@ -70,10 +70,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
             closeChat();
+            closeAiAssistant();
             document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
             closeModal("lightboxModal");
         }
     });
+
+    document.getElementById("aiAssistantToggle").addEventListener("click", toggleAiAssistant);
+    document.getElementById("aiAssistantClose").addEventListener("click", closeAiAssistant);
+    document.getElementById("aiAssistantForm").addEventListener("submit", sendAiAssistantMessage);
 
     const saved = localStorage.getItem("usta_user");
     if (saved) {
@@ -118,6 +123,87 @@ function showToast(message, type = "success") {
         toast.style.transform = "translateY(-10px)";
         setTimeout(() => toast.remove(), 300);
     }, 4000);
+}
+
+function toggleAiAssistant() {
+    const popup = document.getElementById("aiAssistantPopup");
+    const toggle = document.getElementById("aiAssistantToggle");
+    const isOpening = popup.classList.contains("hidden");
+    popup.classList.toggle("hidden", !isOpening);
+    toggle.setAttribute("aria-expanded", String(isOpening));
+    if (isOpening) document.getElementById("aiAssistantInput").focus();
+}
+
+function closeAiAssistant() {
+    const popup = document.getElementById("aiAssistantPopup");
+    const toggle = document.getElementById("aiAssistantToggle");
+    if (!popup || !toggle) return;
+    popup.classList.add("hidden");
+    toggle.setAttribute("aria-expanded", "false");
+}
+
+function appendAiAssistantMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = `ai-assistant-message ${type === "user" ? "ai-assistant-user" : "ai-assistant-reply"}`;
+    message.textContent = text;
+    document.getElementById("aiAssistantMessages").appendChild(message);
+    return message;
+}
+
+async function sendAiAssistantMessage(event) {
+    event.preventDefault();
+    const input = document.getElementById("aiAssistantInput");
+    const sendButton = document.getElementById("aiAssistantSend");
+    const message = input.value.trim();
+    if (!message || !currentUser || sendButton.disabled) return;
+
+    input.value = "";
+    appendAiAssistantMessage(message, "user");
+    const messages = document.getElementById("aiAssistantMessages");
+    const thinking = appendAiAssistantMessage("Düşünür...", "reply");
+    thinking.classList.add("ai-assistant-thinking");
+    sendButton.disabled = true;
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch(`${BASE_URL}/api/ai/assistant`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+        });
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || `Sorğu uğursuz oldu (${response.status}).`);
+        }
+
+        const data = await response.json();
+        if (typeof data.reply !== "string" || !data.reply.trim()) {
+            throw new Error("AI köməkçidən cavab alınmadı.");
+        }
+
+        thinking.remove();
+        const reply = appendAiAssistantMessage(data.reply, "reply");
+        const category = CATEGORIES.find(item => item.name !== "Hamısı" && item.name === data.category);
+        if (category) {
+            const categoryButton = document.createElement("button");
+            categoryButton.type = "button";
+            categoryButton.className = "ai-assistant-category";
+            categoryButton.textContent = `${category.name} ustalarına bax →`;
+            categoryButton.addEventListener("click", () => {
+                selectedCategory = category.name;
+                switchTab("masters");
+                closeAiAssistant();
+            });
+            reply.appendChild(categoryButton);
+        }
+    } catch (error) {
+        thinking.remove();
+        appendAiAssistantMessage(`Bağışlayın, cavab alınarkən xəta baş verdi: ${error.message}`, "reply");
+    } finally {
+        sendButton.disabled = false;
+        input.focus();
+        messages.scrollTop = messages.scrollHeight;
+    }
 }
 
 function openModal(id) {
@@ -587,6 +673,8 @@ async function handleRegister(e) {
 }
 
 function logout() {
+    closeAiAssistant();
+    document.getElementById("aiAssistantWidget").classList.add("hidden");
     localStorage.removeItem("usta_user");
     currentUser = null;
     if (chatPollTimer) clearInterval(chatPollTimer);
@@ -608,6 +696,7 @@ function logout() {
 function initDashboard() {
     document.getElementById("authSection").classList.add("hidden");
     document.getElementById("dashboardSection").classList.remove("hidden");
+    document.getElementById("aiAssistantWidget").classList.remove("hidden");
 
     updateNavbarUser();
 

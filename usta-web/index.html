@@ -497,6 +497,37 @@
         <img id="lightboxImage" src="" alt="Böyüdülmüş şəkil" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">
     </div>
 
+    <div id="aiAssistantWidget" class="ai-assistant-widget hidden">
+        <section id="aiAssistantPopup" class="ai-assistant-popup hidden" aria-label="Masterly AI Köməkçi">
+            <header class="ai-assistant-header">
+                <div class="ai-assistant-brand">
+                    <span class="ai-assistant-icon" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+                    <div>
+                        <h2>Masterly AI Köməkçi</h2>
+                        <p>Usta tapmaqda sizə kömək edim</p>
+                    </div>
+                </div>
+                <button id="aiAssistantClose" class="ai-assistant-close" type="button" aria-label="Söhbəti bağla">
+                    <i data-lucide="x"></i>
+                </button>
+            </header>
+            <div id="aiAssistantMessages" class="ai-assistant-messages" aria-live="polite">
+                <div class="ai-assistant-message ai-assistant-reply">Salam! Probleminizi yazın, hansı ustaya müraciət etməli olduğunuzu deyim.</div>
+            </div>
+            <form id="aiAssistantForm" class="ai-assistant-form">
+                <input id="aiAssistantInput" type="text" autocomplete="off" placeholder="Probleminizi yazın..." aria-label="Mesajınızı yazın">
+                <button id="aiAssistantSend" type="submit" aria-label="Göndər">
+                    <i data-lucide="send"></i>
+                    <span>Göndər</span>
+                </button>
+            </form>
+        </section>
+        <button id="aiAssistantToggle" class="ai-assistant-toggle" type="button" aria-expanded="false" aria-controls="aiAssistantPopup">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>AI Köməkçi</span>
+        </button>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>

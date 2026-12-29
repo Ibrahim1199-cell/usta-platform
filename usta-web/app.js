@@ -23,6 +23,7 @@ let activeTab = "";
 let activeChatOrderId = null;
 let chatPollTimer = null;
 let unreadPollTimer = null;
+let aiAssistantPendingOrder = null;
 let unreadPollInProgress = false;
 let trackedUnreadOrders = [];
 let unreadCountsByOrder = Object.create(null);
@@ -183,6 +184,20 @@ async function sendAiAssistantMessage(event) {
 
         thinking.remove();
         const reply = appendAiAssistantMessage(data.reply, "reply");
+        const hasMasterRecommendation = data.masterId !== null &&
+            data.masterId !== undefined &&
+            Number.isFinite(data.masterId) &&
+            typeof data.masterName === "string" &&
+            data.masterName.trim();
+        if (hasMasterRecommendation) {
+            const orderButton = document.createElement("button");
+            orderButton.type = "button";
+            orderButton.className = "ai-assistant-order";
+            orderButton.textContent = `${data.masterName} — Sifariş ver`;
+            orderButton.addEventListener("click", () => startAiAssistantOrder(data.masterId, data.masterName));
+            reply.appendChild(orderButton);
+        }
+
         const category = CATEGORIES.find(item => item.name !== "Hamısı" && item.name === data.category);
         if (category) {
             const categoryButton = document.createElement("button");
@@ -206,6 +221,20 @@ async function sendAiAssistantMessage(event) {
     }
 }
 
+function startAiAssistantOrder(masterId, masterName) {
+    if (!currentUser) {
+        appendAiAssistantMessage("Sifariş vermək üçün əvvəlcə hesabınıza daxil olun.", "reply");
+        return;
+    }
+    if (currentUser.role === "USTA") {
+        appendAiAssistantMessage("Sifariş vermək üçün müştəri hesabı ilə daxil olun.", "reply");
+        return;
+    }
+
+    aiAssistantPendingOrder = { masterId, masterName };
+    openCreateOrderModal(masterId);
+}
+
 function openModal(id) {
     const el = document.getElementById(id);
     if (el) {
@@ -218,6 +247,7 @@ function openModal(id) {
 function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add("hidden");
+    if (id === "createOrderModal") aiAssistantPendingOrder = null;
 }
 
 function openLightbox(url) {
@@ -1246,6 +1276,10 @@ function openCreateOrderModal(masterId) {
 async function submitOrder(e) {
     e.preventDefault();
     const masterId = parseInt(document.getElementById("orderMasterId").value, 10);
+    const assistantOrder = aiAssistantPendingOrder &&
+        String(aiAssistantPendingOrder.masterId) === String(masterId)
+        ? aiAssistantPendingOrder
+        : null;
     const desc = document.getElementById("orderDescription").value.trim();
     const urgency = document.getElementById("orderUrgency").value;
     const address = document.getElementById("orderAddress").value.trim();
@@ -1269,6 +1303,14 @@ async function submitOrder(e) {
         if (!res.ok) throw new Error("Sifariş göndərilərkən xəta baş verdi.");
         closeModal("createOrderModal");
         showToast("Sifarişiniz ustaya göndərildi!", "success");
+        if (assistantOrder) {
+            appendAiAssistantMessage(
+                `${assistantOrder.masterName} üçün sifarişiniz yaradıldı! 'Sifarişlərim' bölməsindən izləyə bilərsiniz.`,
+                "reply"
+            );
+            document.getElementById("aiAssistantMessages").scrollTop =
+                document.getElementById("aiAssistantMessages").scrollHeight;
+        }
         switchTab("customerOrders");
     } catch (err) {
         showToast(err.message, "error");

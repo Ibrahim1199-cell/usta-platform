@@ -255,7 +255,8 @@ public class AppController {
             StringBuilder mastersListText = new StringBuilder();
             for (User m : allMasters) {
                 mastersListText.append(String.format(
-                        "- Ad: %s | Kateqoriya: %s | Şəhər: %s | Təcrübə: %s | Reytinq: %s (%s rəy)\n",
+                        "- ID: %d | Ad: %s | Kateqoriya: %s | Şəhər: %s | Təcrübə: %s | Reytinq: %s (%s rəy)\n",
+                        m.getId(),
                         m.getFullName() != null ? m.getFullName() : "Naməlum",
                         m.getCategory() != null ? m.getCategory() : "Qeyd edilməyib",
                         m.getCity() != null ? m.getCity() : "Qeyd edilməyib",

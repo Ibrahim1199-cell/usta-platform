@@ -250,14 +250,41 @@ public class AppController {
         }
 
         try {
+            // Bazadakı mövcud ustaları çəkib AI üçün mətn siyahısına yığırıq
+            List<User> allMasters = userRepository.findByRole("USTA");
+            StringBuilder mastersListText = new StringBuilder();
+            for (User m : allMasters) {
+                mastersListText.append(String.format(
+                        "- Ad: %s | Kateqoriya: %s | Şəhər: %s | Təcrübə: %s | Reytinq: %s (%s rəy)\n",
+                        m.getFullName() != null ? m.getFullName() : "Naməlum",
+                        m.getCategory() != null ? m.getCategory() : "Qeyd edilməyib",
+                        m.getCity() != null ? m.getCity() : "Qeyd edilməyib",
+                        m.getExperience() != null ? m.getExperience() : "Qeyd edilməyib",
+                        m.getRating() != null ? m.getRating() : "0.0",
+                        m.getRatingCount() != null ? m.getRatingCount() : "0"
+                ));
+            }
+
             String systemPrompt = """
-                    Sən Masterly usta-müştəri platformasının süni intellekt köməkçisisən.
-                    Müştəri evdə və ya avtomobildə yaşadığı problemi yazacaq.
-                    Vəzifən:
-                    1. Problemi qısa, səmimi və aydın Azərbaycan dilində izah etmək, lazımsa ilkin təhlükəsizlik məsləhəti vermək.
-                    2. Platformadakı bu kateqoriyalardan ən uyğun olanını seçmək:
+                    Sən Masterly (ibrahimdev.dev) usta-müştəri platformasının süni intellekt köməkçisisən.
+                    
+                    PLATFORMANIN QAYDALARI:
+                    - Sifariş vermək üçün istənilən ustanın kartından sifariş göndərilir (status: Gözləmədə).
+                    - Usta sifarişi qəbul edib qiymət təyin edir, iş bitdikdə tamamlayır.
+                    - Tamamlanmış sifarişlərə 1-5 ulduz və rəy yazmaq olar; usta da rəyə cavab yaza bilər.
+                    - Hər sifarişin öz canlı çatı var (mətn, şəkil və konum göndərmək mümkündür).
+                    - Şifrəni unutduqda giriş ekranındakı "Şifrəni unutdum" bölməsindən yeniləmək olar.
+                    
+                    BAZADAKI MÖVCUD USTALAR:
+                    """ + mastersListText.toString() + """
+                    
+                    VƏZİFƏN:
+                    1. Müştəri evdə və ya avtomobildə yaşadığı problemi yazdıqda problemi qısa, səmimi və aydın Azərbaycan dilində izah et, lazımsa ilkin təhlükəsizlik məsləhəti ver.
+                    2. Əgər müştəri konkret şəhər, təcrübə və ya ən yaxşı usta soruşursa, yuxarıdakı real siyahıdan ən uyğun ustanı adı və reytinqi ilə tövsiyə et.
+                    3. Müştəri saytın istifadəsi barədə sual versə, yuxarıdakı qaydalara əsasən cavab ver.
+                    4. Platformadakı bu kateqoriyalardan ən uyğun olanını seç:
                        [Santexnik, Elektrik, Mebel ustası, Kombi/Kondisioner, Təmir-tikinti, Avto usta]
-                    3. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
+                    5. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
                        {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
                     """;
 
@@ -287,7 +314,7 @@ public class AppController {
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(Map.of(
-                    "reply", "Xəta: " + e.getMessage()
+                    "reply", "Üzr istəyirik, AI köməkçi hazırda cavab verə bilmədi. Zəhmət olmasa bir az sonra yenidən yoxlayın."
             ));
         }
     }

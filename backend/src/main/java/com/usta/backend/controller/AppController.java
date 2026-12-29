@@ -281,10 +281,9 @@ public class AppController {
             List parts = (List) content.get("parts");
             String aiJsonText = (String) ((Map) parts.get(0)).get("text");
 
-            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
-            Map<String, Object> parsedResult = mapper.readValue(aiJsonText, Map.class);
-
-            return ResponseEntity.ok(parsedResult);
+            return ResponseEntity.ok()
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .body(aiJsonText);
         } catch (Exception e) {
             return ResponseEntity.status(500).body(Map.of(
                     "reply", "Üzr istəyirik, AI köməkçi cavab verə bilmədi. Zəhmət olmasa bir az sonra yenidən yoxlayın."

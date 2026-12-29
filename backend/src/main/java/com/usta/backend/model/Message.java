@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "messages")
-public class Message {
+public class    Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

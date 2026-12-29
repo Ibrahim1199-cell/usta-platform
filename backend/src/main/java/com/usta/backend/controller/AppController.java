@@ -233,4 +233,61 @@ public class AppController {
         userRepository.save(user);
         return ResponseEntity.ok(Map.of("message", "Yeni şifrə təyin edildi! İndi daxil ola bilərsiniz."));
     }
+    @org.springframework.beans.factory.annotation.Value("${GEMINI_API_KEY:}")
+    private String geminiApiKey;
+
+    // 18. AI Usta Məsləhətçisi (Chatbot)
+    @PostMapping("/ai/assistant")
+    public ResponseEntity<?> askAiAssistant(@RequestBody Map<String, String> req) {
+        String userMessage = req.get("message");
+        if (userMessage == null || userMessage.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("reply", "Zəhmət olmasa probleminizi yazın."));
+        }
+
+        if (geminiApiKey == null || geminiApiKey.isEmpty()) {
+            return ResponseEntity.status(500).body(Map.of("reply", "AI xidməti hazırda aktiv deyil (API açarı tapılmadı)."));
+        }
+
+        try {
+            String systemPrompt = """
+                Sən Masterly usta-müştəri platformasının süni intellekt köməkçisisən.
+                Müştəri evdə və ya avtomobildə yaşadığı problemi yazacaq.
+                Vəzifən:
+                1. Problemi qısa, səmimi və aydın Azərbaycan dilində izah etmək, lazımsa ilkin təhlükəsizlik məsləhəti vermək.
+                2. Platformadakı bu kateqoriyalardan ən uyğun olanını seçmək:
+                   [Santexnik, Elektrik, Mebel ustası, Kombi/Kondisioner, Təmir-tikinti, Avto usta]
+                3. Cavabı YALNIZ bu JSON formatında qaytar (başqa heç nə yazma):
+                   {"reply": "Müştəriyə qısa məsləhət və izah...", "category": "Uyğun kateqoriya adı (və ya uyğun deyilsə null)"}
+                """;
+
+            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + geminiApiKey;
+
+            Map<String, Object> body = Map.of(
+                    "contents", List.of(
+                            Map.of("parts", List.of(
+                                    Map.of("text", systemPrompt + "\n\nMüştərinin mesajı: " + userMessage)
+                            ))
+                    ),
+                    "generationConfig", Map.of("responseMimeType", "application/json")
+            );
+
+            org.springframework.web.client.RestTemplate restTemplate = new org.springframework.web.client.RestTemplate();
+            Map response = restTemplate.postForObject(url, body, Map.class);
+
+            List candidates = (List) response.get("candidates");
+            Map firstCandidate = (Map) candidates.get(0);
+            Map content = (Map) firstCandidate.get("content");
+            List parts = (List) content.get("parts");
+            String aiJsonText = (String) ((Map) parts.get(0)).get("text");
+
+            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            Map<String, Object> parsedResult = mapper.readValue(aiJsonText, Map.class);
+
+            return ResponseEntity.ok(parsedResult);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(Map.of(
+                    "reply", "Üzr istəyirik, AI köməkçi cavab verə bilmədi. Zəhmət olmasa bir az sonra yenidən yoxlayın."
+            ));
+        }
+    }
 }
